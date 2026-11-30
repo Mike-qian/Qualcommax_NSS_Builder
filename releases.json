@@ -1,0 +1,54 @@
+{
+ "latest": "ppe-nss-20261130T211028Z-46513855541",
+ "releases": [
+  {
+   "tag": "ppe-nss-20261130T211028Z-46513855541",
+   "time": 1796077999,
+   "groups": [
+    "xiaomi_ax3600"
+   ]
+  },
+  {
+   "tag": "ppe-nss-20261130T165432Z-46467223047",
+   "time": 1796071674,
+   "groups": [
+    "xiaomi_ax3600"
+   ]
+  },
+  {
+   "tag": "ppe-nss-20261117T171455Z-44111551273",
+   "time": 1794941563,
+   "groups": [
+    "xiaomi_ax3600"
+   ]
+  }
+ ],
+ "flavours": {
+  "ppe-nss": {
+   "latest": "ppe-nss-20261130T211028Z-46513855541",
+   "releases": [
+    {
+     "tag": "ppe-nss-20261130T211028Z-46513855541",
+     "time": 1796077999,
+     "groups": [
+      "xiaomi_ax3600"
+     ]
+    },
+    {
+     "tag": "ppe-nss-20261130T165432Z-46467223047",
+     "time": 1796071674,
+     "groups": [
+      "xiaomi_ax3600"
+     ]
+    },
+    {
+     "tag": "ppe-nss-20261117T171455Z-44111551273",
+     "time": 1794941563,
+     "groups": [
+      "xiaomi_ax3600"
+     ]
+    }
+   ]
+  }
+ }
+}
