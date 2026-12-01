@@ -7,25 +7,6 @@ OPENWRT_DIR="${1:-.}"
 OPENWRT_DIR="$(cd "$OPENWRT_DIR" && pwd)"
 BUILDER_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
-REPO="https://github.com/VIKINGYFY/immortalwrt.git"
-TMP_DIR=$(mktemp -d)
-trap 'rm -rf "$TMP_DIR"' EXIT
-mkdir -p "$OPENWRT_DIR/package/emortal"
-
-# --- emortal 包 ---
-#git clone --depth 1 --branch owrt --filter=blob:none --sparse "$REPO" "$TMP_DIR/repo"
-#cd "$TMP_DIR/repo"
-#git sparse-checkout set package/emortal
-#cp -a package/emortal/. "$OPENWRT_DIR/package/emortal/"
-
-# 删除与 luci feed 同名的包: emortal 这份会变成 core package,
-# 导致 feeds install 不覆盖 luci feed 里正确的版本 (Not overriding core package),
-# 使 CONFIG_PACKAGE_luci-app-qca-ppe-qos=y 在 defconfig 时被丢弃。
-#rm -rf "$OPENWRT_DIR/package/emortal/luci-app-qca-ppe-qos"
-
-echo "完成, emortal 包:"
-ls -1 "$OPENWRT_DIR/package/emortal/"
-
 # --- kiddin9追加到 feeds.conf.default 末尾
 KIDDIN9_LINE="src-git kiddin9 https://github.com/kiddin9/op-packages.git"
 if ! grep -qxF "$KIDDIN9_LINE" "$OPENWRT_DIR/feeds.conf.default"; then
@@ -190,6 +171,3 @@ chmod +x "$UCI_DIR/997-fix-luci-upnp"
 echo
 echo "已写入 files/etc/uci-defaults/997-fix-luci-upnp:"
 cat "$UCI_DIR/997-fix-luci-upnp"
-
-echo
-echo "提示: 确认 devices/common/config 中含 CONFIG_PACKAGE_autocore=y"
